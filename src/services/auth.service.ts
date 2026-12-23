@@ -69,6 +69,10 @@ export class AuthService {
     // Send Email
     const emailResult = await sendOTPEmail(email, otp);
     if (!emailResult.success) {
+      if (env.NODE_ENV !== 'production') {
+        console.warn(`[DEV] Email delivery failed (${emailResult.error}). OTP for ${normalizedEmail}: ${otp}`);
+        return { success: true, message: 'OTP generated (email delivery unavailable — check server logs in dev mode)' };
+      }
       return { success: false, error: 'EMAIL_SEND_FAILED', message: emailResult.error };
     }
 

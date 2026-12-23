@@ -24,6 +24,10 @@ export class AuthController {
             link: 'https://zigexconnect.com/signup'
           });
         }
+        if (result.error === 'EMAIL_SEND_FAILED') {
+          console.error('OTP email send failed:', result.message);
+          return res.status(503).json({ message: "Couldn't send the verification code right now. Please try again in a moment." });
+        }
         return res.status(500).json({ message: result.message });
       }
 
